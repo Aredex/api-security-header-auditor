@@ -50,3 +50,40 @@ Problema, demo, inicio local, arquitectura, fixtures, comandos, seguridad, acces
 ### LinkedIn
 
 “Convertí un problema difícil de enseñar —cabeceras ausentes o contradictorias exponen datos, permiten embedding o cachean contenido sensible— en una demo que se puede probar en menos de 90 segundos. Próximamente publicaré decisiones, fallos encontrados y evidencia reproducible; no métricas inventadas.”
+
+## Estado real de lanzamiento (post-implementación)
+
+**Producción:** <https://api-security-header-auditor.alexcuesta-dev.workers.dev> (Cloudflare
+Worker + assets estáticos; nombre del Worker: `api-security-header-auditor`). El subdominio
+`https://api-security-header-auditor.alexcuesta.dev` quedará activo cuando el orquestador del
+portafolio adjunte el registro DNS — no se crea desde este proyecto (ver playbook compartido).
+
+**Repositorio:** <https://github.com/Aredex/api-security-header-auditor> (rama `main`, tag
+`v1.0.0`). CI (GitHub Actions, jobs `quality` + `e2e`) en verde en el primer intento tras el
+push inicial.
+
+**Sustituto de las "5 pruebas observadas":** no hubo usuarios humanos disponibles para probar
+la demo de forma presencial. En su lugar, `e2e/main-flow.spec.ts` (Playwright, Chromium)
+recorre automáticamente:
+
+1. camino feliz 0–30 s (fixture precargado → "Ejecutar escenario" → resultado con disclaimer);
+2. 30–90 s: cambiar de fixture al escenario adversarial, abrir dos hallazgos distintos con su
+   evidencia/corrección, y exportar un informe descargable;
+3. caso límite: entrada inválida → error tipado, enfocado automáticamente, recuperable;
+4. caso adversarial: intento de XSS en un valor de cabecera → nunca se ejecuta (sin diálogo
+   disparado), se trata como texto plano.
+
+Las 5 pruebas E2E pasan en CI y se repitieron manualmente contra la URL de producción real
+(mismo recorrido feliz) tras el despliegue, sin errores de consola. Esto **no** reemplaza
+pruebas con usuarios reales — se documenta así explícitamente, sin inventar una tasa de
+finalización que nadie midió.
+
+**Desviaciones del plan estándar de portafolio:**
+
+- Despliegue como Cloudflare Worker + assets (no Cloudflare Pages): la cuenta ya alcanzó el
+  límite de 20 proyectos Pages. Mismo resultado para el visitante (sitio estático servido desde
+  el borde); cabeceras de seguridad inyectadas programáticamente en `worker-entry.js` en vez de
+  vía convención `_headers` de Pages.
+- No se publicó ninguna muestra en Malt/Contra (decisión reservada al usuario, fuera del
+  alcance de esta ejecución autónoma).
+- No hubo pruebas con 5 usuarios humanos reales (ver sustituto E2E arriba).

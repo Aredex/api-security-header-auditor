@@ -3,8 +3,9 @@
 Pega una respuesta HTTP ficticia, declara el tipo de recurso y su sensibilidad, y recibe
 hallazgos priorizados con contexto — no un veredicto de "seguro" o "inseguro".
 
-**Demo:** _URL de producción pendiente de completar tras el despliegue (ver
-[`13-presentacion-portafolio.md`](./13-presentacion-portafolio.md))._
+**Demo:** <https://api-security-header-auditor.alexcuesta-dev.workers.dev> (el subdominio
+`https://api-security-header-auditor.alexcuesta.dev` quedará activo cuando el orquestador del
+portafolio adjunte el DNS; ver [`13-presentacion-portafolio.md`](./13-presentacion-portafolio.md)).
 
 ## El problema
 
