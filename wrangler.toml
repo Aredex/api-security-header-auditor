@@ -1,0 +1,14 @@
+name = "api-security-header-auditor"
+compatibility_date = "2026-08-14"
+main = "worker-entry.js"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Límites documentados (08-seguridad-privacidad.md): este Worker no expone
+# ningún endpoint mutable propio, solo sirve assets estáticos con cabeceras
+# de seguridad inyectadas. No hay estado ni datos de usuario en el Worker.
+[vars]
+KILL_SWITCH_REMOTE_ADAPTER = "off"

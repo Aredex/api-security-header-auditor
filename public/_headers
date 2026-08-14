@@ -1,0 +1,14 @@
+# Convención de Cloudflare Pages / GitHub Pages con plugin de cabeceras.
+# El despliegue real de este proyecto usa un Cloudflare Worker (ver
+# `worker-entry.js`), que inyecta estas mismas cabeceras programáticamente
+# porque la convención `_headers` no se aplica a un Worker. Este archivo se
+# conserva como referencia y para la salida alternativa de ADR-001
+# (GitHub Pages), donde sí sería efectivo.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
