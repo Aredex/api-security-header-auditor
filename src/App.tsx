@@ -153,7 +153,7 @@ function App() {
         Saltar al contenido
       </a>
       <Hero onRunPrimaryCta={runScenario} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <section className="workbench" aria-labelledby="workbench-heading">
           <h2 id="workbench-heading" className="visually-hidden">
             Mesa de trabajo

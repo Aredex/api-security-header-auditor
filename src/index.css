@@ -2,7 +2,7 @@
 :root {
   --color-canvas: #f6f3ed;
   --color-ink: #172033;
-  --color-accent: #e45745;
+  --color-accent: #b43c2e;
   --color-accent-ink: #ffffff;
   --color-support: #183153;
   --color-surface: #ffffff;
@@ -188,7 +188,7 @@ a:hover {
 }
 
 .button--primary:hover {
-  background: #c8462f;
+  background: #963126;
 }
 
 .button--primary:disabled {
